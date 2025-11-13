@@ -1,0 +1,10 @@
+*.dll
+*.txt
+*.mf
+*.xml
+lpt
+/test
+/nbproject
+/lib
+/dist
+/build
