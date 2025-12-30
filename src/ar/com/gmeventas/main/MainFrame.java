@@ -78,6 +78,9 @@ public class MainFrame extends javax.swing.JFrame {
         subRubrosMnu = new javax.swing.JMenuItem();
         clientesMnu = new javax.swing.JMenuItem();
         backupMnu = new javax.swing.JMenuItem();
+        jMenu5 = new javax.swing.JMenu();
+        exportarProductosParaPreciosMnu = new javax.swing.JMenuItem();
+        importarProductosParaPreciosMnu = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
         verificarAfipMnu = new javax.swing.JMenuItem();
         recuperarMnu = new javax.swing.JMenuItem();
@@ -217,6 +220,19 @@ public class MainFrame extends javax.swing.JFrame {
         jMenu1.add(backupMnu);
 
         jMenuBar1.add(jMenu1);
+
+        jMenu5.setText("Herramientas");
+        jMenu5.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+
+        exportarProductosParaPreciosMnu.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        exportarProductosParaPreciosMnu.setText("Exportar Productos para precios");
+        jMenu5.add(exportarProductosParaPreciosMnu);
+
+        importarProductosParaPreciosMnu.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        importarProductosParaPreciosMnu.setText("Importar Productos para Precios");
+        jMenu5.add(importarProductosParaPreciosMnu);
+
+        jMenuBar1.add(jMenu5);
 
         jMenu2.setText("Verificar");
         jMenu2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
@@ -462,12 +478,15 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JMenuItem duplicadoFcMnu;
     private javax.swing.JMenuItem duplicadoNcMnu;
     private javax.swing.JMenuItem duplicadoTicketMnu;
+    private javax.swing.JMenuItem exportarProductosParaPreciosMnu;
     private javax.swing.JButton facturaWebUnicaBtn;
     private javax.swing.JButton go;
+    private javax.swing.JMenuItem importarProductosParaPreciosMnu;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenu jMenu3;
     private javax.swing.JMenu jMenu4;
+    private javax.swing.JMenu jMenu5;
     private javax.swing.JMenu jMenu6;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JButton ncDeFcBtn;

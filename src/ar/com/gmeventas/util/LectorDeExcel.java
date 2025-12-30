@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package ar.com.gmeventas.util;
 
 import ar.com.gmeventas.entities.Cliente;
@@ -95,7 +90,7 @@ public class LectorDeExcel {
                  7- Impuesto
                  */
                 prod.setCodigo(Integer.valueOf(hoja.getCell(0, i).getContents()));
-                prod.setCodigoBarras(Long.valueOf(hoja.getCell(1, i).getContents()));
+//                prod.setCodigoBarras(Long.valueOf(hoja.getCell(1, i).getContents()));
                 prod.setDetalle(hoja.getCell(2, i).getContents());
                 prod.setPrecio(Double.valueOf(hoja.getCell(3, i).getContents().replaceAll("\\,", "\\.")));
                 prod.setImpuesto(Float.valueOf(hoja.getCell(4, i).getContents().replaceAll("\\,", "\\.")));

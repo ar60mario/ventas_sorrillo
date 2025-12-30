@@ -5,7 +5,7 @@ import java.util.Date;
 public class Producto {
     private Long id;
     private Integer codigo;
-    private Long codigoBarras;
+    private ProductoCodigoBarras codigoBarra;
     private String detalle;
     private Double precio;
     private Float impuesto;
@@ -41,15 +41,16 @@ public class Producto {
     public Producto() {
     }
 
-    public Producto(Long id, Integer codigo, Long codigoBarras, String detalle, Double precio, Float impuesto, 
+    public Producto(Long id, Integer codigo, String detalle, Double precio, Float impuesto, 
             Double sugerido, Boolean inactivo, Float stock, Float stockMinimo, Rubro rubro, SubRubro subRubro, 
             Double costoP, Double costoI, Boolean auto, Double precio1, Double precio2, Double precio3, 
             Double precio4, Double precio5, Double precio6, Double precio7, Float porcentaje1, Float porcentaje2, 
             Float porcentaje3, Float porcentaje4, Float porcentaje5, Float porcentaje6, Float porcentaje7, 
-            Float impuesto2, Date fechaActualizacion, Integer hora, Integer minuto, Boolean enLista) {
+            Float impuesto2, Date fechaActualizacion, Integer hora, Integer minuto, Boolean enLista,
+            ProductoCodigoBarras codigoBarra) {
         this.id = id;
         this.codigo = codigo;
-        this.codigoBarras = codigoBarras;
+        this.codigoBarra = codigoBarra;
         this.detalle = detalle;
         this.precio = precio;
         this.impuesto = impuesto;
@@ -99,12 +100,12 @@ public class Producto {
         this.codigo = codigo;
     }
 
-    public Long getCodigoBarras() {
-        return codigoBarras;
+    public ProductoCodigoBarras getCodigoBarra() {
+        return codigoBarra;
     }
 
-    public void setCodigoBarras(Long codigoBarras) {
-        this.codigoBarras = codigoBarras;
+    public void setCodigoBarra(ProductoCodigoBarras codigoBarra) {
+        this.codigoBarra = codigoBarra;
     }
 
     public String getDetalle() {

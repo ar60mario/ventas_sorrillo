@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="ar.com.gmeventas.entities.Producto" schema="ventas_damico" table="producto">
+        <id name="id" column="ID">
+            <generator class="identity"/>
+        </id>
+        <property name="codigo" type="integer" column="CODIGO" unique="true"/>
+        <!--property name="codigoBarras" type="long" column="CODIGO_BARRAS"/-->
+        <property name="detalle" type="string" column="DETALLE"/>
+        <property name="precio" type="double" column="PRECIO"/>
+        <property name="impuesto" type="float" column="IMPUESTO"/>
+        <property name="sugerido" type="double" column="SUGERIDO"/>
+        <property name="inactivo" type="boolean" column="INACTIVO"/>
+        <property name="stock" type="float" column="STOCK"/>
+        <property name="stockMinimo" type="float" column="STOCK_MINIMO"/>
+        <property name="costoP" type="double" column="COSTO_P"/>
+        <property name="costoI" type="double" column="COSTO_I"/>
+        <property name="auto" type="boolean" column="AUTO"/>
+        <property name="precio1" type="double" column="PRECIO_1"/>
+        <property name="precio2" type="double" column="PRECIO_2"/>
+        <property name="precio3" type="double" column="PRECIO_3"/>
+        <property name="precio4" type="double" column="PRECIO_4"/>
+        <property name="precio5" type="double" column="PRECIO_5"/>
+        <property name="precio6" type="double" column="PRECIO_6"/>
+        <property name="precio7" type="double" column="PRECIO_7"/>
+        <property name="impuesto2" type="float" column="IMPUESTO_2"/>
+        <property name="porcentaje1" type="float" column="PORCENTAJE_1"/>
+        <property name="porcentaje2" type="float" column="PORCENTAJE_2"/>
+        <property name="porcentaje3" type="float" column="PORCENTAJE_3"/>
+        <property name="porcentaje4" type="float" column="PORCENTAJE_4"/>
+        <property name="porcentaje5" type="float" column="PORCENTAJE_5"/>
+        <property name="porcentaje6" type="float" column="PORCENTAJE_6"/>
+        <property name="porcentaje7" type="float" column="PORCENTAJE_7"/>
+        <property name="fechaActualizacion" type="date" column="FECHA_ACTUALIZACION"/>
+        <property name="hora" type="integer" column="HORA"/>
+        <property name="minuto" type="integer" column="MINUTO"/>
+        <property name="enLista" type="boolean" column="EN_LISTA"/>
+        <many-to-one name="rubro"
+                    class="ar.com.gmeventas.entities.Rubro"
+                     lazy="false">
+                     <column name="ID_RUBRO" not-null="false"/>
+        </many-to-one>
+        <many-to-one name="subRubro"
+                    class="ar.com.gmeventas.entities.SubRubro"
+                     lazy="false">
+                     <column name="ID_SUB_RUBRO" not-null="false"/>
+        </many-to-one>
+        <many-to-one name="codigoBarra"
+                    class="ar.com.gmeventas.entities.ProductoCodigoBarras"
+                     lazy="false">
+                     <column name="ID_PRODUCTO_CODIGO_BARRAS" not-null="false"/>
+        </many-to-one>
+    </class>
+</hibernate-mapping>

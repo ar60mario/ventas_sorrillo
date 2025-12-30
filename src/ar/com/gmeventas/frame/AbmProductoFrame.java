@@ -69,29 +69,34 @@ public class AbmProductoFrame extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Codigo", "Codigo de barra", "Detalle", "Precio", "Impuesto", "Rubro", "Sub rubro", "Sugerido", "Activo"
+                "Codigo", "Detalle", "Precio", "Impuesto", "Rubro", "Sub rubro", "Sugerido", "Activo"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.Integer.class, java.lang.String.class, java.lang.Object.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.Object.class
+                java.lang.Integer.class, java.lang.String.class, java.lang.Object.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.Object.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, true, false, true, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
             }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
         });
         jScrollPane1.setViewportView(tablaProductos);
         if (tablaProductos.getColumnModel().getColumnCount() > 0) {
             tablaProductos.getColumnModel().getColumn(0).setPreferredWidth(100);
-            tablaProductos.getColumnModel().getColumn(1).setPreferredWidth(100);
-            tablaProductos.getColumnModel().getColumn(2).setPreferredWidth(200);
-            tablaProductos.getColumnModel().getColumn(3).setResizable(false);
+            tablaProductos.getColumnModel().getColumn(1).setPreferredWidth(200);
+            tablaProductos.getColumnModel().getColumn(2).setPreferredWidth(75);
             tablaProductos.getColumnModel().getColumn(3).setPreferredWidth(75);
-            tablaProductos.getColumnModel().getColumn(4).setPreferredWidth(75);
+            tablaProductos.getColumnModel().getColumn(4).setPreferredWidth(50);
             tablaProductos.getColumnModel().getColumn(5).setPreferredWidth(50);
             tablaProductos.getColumnModel().getColumn(6).setPreferredWidth(50);
             tablaProductos.getColumnModel().getColumn(7).setPreferredWidth(50);
-            tablaProductos.getColumnModel().getColumn(8).setPreferredWidth(50);
         }
 
         modificarBtn.setText("Modificar");
@@ -227,7 +232,7 @@ public class AbmProductoFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_modificarBtnActionPerformed
 
     private void nuevoBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nuevoBtnActionPerformed
-        NuevoProducto2Frame nuevoProductoFrame = new NuevoProducto2Frame();
+        NuevoProductoFrame nuevoProductoFrame = new NuevoProductoFrame();
         nuevoProductoFrame.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_nuevoBtnActionPerformed
@@ -370,19 +375,19 @@ public class AbmProductoFrame extends javax.swing.JFrame {
         tbl = (DefaultTableModel) tablaProductos.getModel();
         if (listadoProducto != null && !listadoProducto.isEmpty()) {
             for (Producto producto : listadoProducto) { // Recorro la lista de productos y lleno la tabla.
-                Object[] fila = new Object[9];
+                Object[] fila = new Object[8];
                 fila[0] = producto.getCodigo();
-                fila[1] = producto.getCodigoBarras();
-                fila[2] = producto.getDetalle();
-                fila[3] = producto.getPrecio();
-                fila[4] = producto.getImpuesto();
-                fila[5] = producto.getRubro().getCodigo();
-                fila[6] = producto.getSubRubro().getCodigo();
-                fila[7] = producto.getSugerido();
+//                fila[1] = producto.getCodigoBarras();
+                fila[1] = producto.getDetalle();
+                fila[2] = producto.getPrecio();
+                fila[3] = producto.getImpuesto();
+                fila[4] = producto.getRubro().getCodigo();
+                fila[5] = producto.getSubRubro().getCodigo();
+                fila[6] = producto.getSugerido();
                 if (producto.getInactivo()) {
-                    fila[8] = "Inactivo";
+                    fila[7] = "Inactivo";
                 } else {
-                    fila[8] = "Activo";
+                    fila[7] = "Activo";
                 }
                 tbl.addRow(fila); // Agrego la fila a la tabla
             }

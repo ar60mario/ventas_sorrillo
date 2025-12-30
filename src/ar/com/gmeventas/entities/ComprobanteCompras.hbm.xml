@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="ar.com.gmeventas.entities.ComprobanteCompras" schema="ventas_damico" table="comprobante_compras">
+        <id name="id" column="ID">
+            <generator class="identity"/>
+        </id>
+        <property name="fecha" type="date" column="FECHA"/>
+        <property name="letraNumero" type="string" column="LETRA_NUMERO"/>
+        <property name="gravado" type="double" column="GRAVADO"/>
+        <property name="impuesto" type="double" column="IMPUESTO"/>
+        <property name="iva" type="double" column="IVA"/>
+        <property name="otros" type="double" column="OTROS"/>
+        <property name="total" type="double" column="TOTAL"/>
+        <many-to-one name="proveedor"
+                    class="ar.com.gmeventas.entities.Proveedor"
+                     lazy="false">
+                     <column name="ID_PROVEEDOR" not-null="false"/>
+        </many-to-one>
+    </class>
+</hibernate-mapping>

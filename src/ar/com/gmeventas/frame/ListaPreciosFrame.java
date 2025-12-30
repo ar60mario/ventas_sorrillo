@@ -456,7 +456,6 @@ public class ListaPreciosFrame extends javax.swing.JFrame {
                 str0, TitledBorder.LEFT, TitledBorder.BELOW_BOTTOM));
         jFrame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setContentPane(contentPanel);
-        setContentPane(contentPanel);
         jFrame.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {

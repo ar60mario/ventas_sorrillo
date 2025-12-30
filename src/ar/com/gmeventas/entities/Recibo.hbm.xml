@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="ar.com.gmeventas.entities.Recibo" schema="ventas_damico" table="Recibo">
+        <id name="id" column="ID">
+            <generator class="identity"/>
+        </id>
+        <property name="fecha" type="date" column="FECHA"/>
+        <property name="numero" type="integer" column="NUMERO"/>
+        <property name="importe" type="double" column="IMPORTE"/>
+        <property name="importe1" type="double" column="IMPORTE_1"/>
+        <property name="importe2" type="double" column="IMPORTE_2"/>
+        <property name="importe3" type="double" column="IMPORTE_3"/>
+        <many-to-one name="cliente"
+                    class="ar.com.gmeventas.entities.Cliente"
+                     lazy="false">
+                     <column name="ID_CLIENTE" not-null="true"/>
+        </many-to-one>
+        <many-to-one name="tipoDePago"
+                    class="ar.com.gmeventas.entities.TipoDePago"
+                     lazy="false">
+                     <column name="ID_TIPO_PAGO" not-null="true"/>
+        </many-to-one>
+        <many-to-one name="tipoDePago1"
+                    class="ar.com.gmeventas.entities.TipoDePago"
+                     lazy="false">
+                     <column name="ID_TIPO_PAGO_1" not-null="false"/>
+        </many-to-one>
+        <many-to-one name="tipoDePago2"
+                    class="ar.com.gmeventas.entities.TipoDePago"
+                     lazy="false">
+                     <column name="ID_TIPO_PAGO_2" not-null="false"/>
+        </many-to-one>
+        <many-to-one name="tipoDePago3"
+                    class="ar.com.gmeventas.entities.TipoDePago"
+                     lazy="false">
+                     <column name="ID_TIPO_PAGO_3" not-null="false"/>
+        </many-to-one>
+    </class>
+</hibernate-mapping>
